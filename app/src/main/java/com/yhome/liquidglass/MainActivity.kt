@@ -329,3 +329,24 @@ fun greeting(): String = when (LocalTime.now().hour) {
     in 18..22 -> "Добрый вечер."
     else -> "Доброй ночи."
 }
+
+fun Modifier.glassSurface(
+    shape: androidx.compose.ui.graphics.Shape = RoundedCornerShape(16.dp)
+): Modifier {
+    return this
+        .clip(shape)
+        .background(
+            Brush.linearGradient(
+                listOf(
+                    Color(0xB82B394A),
+                    Color(0x66303D4C),
+                    Color(0x44202B38)
+                )
+            )
+        )
+        .border(
+            1.dp,
+            Color.White.copy(alpha = 0.18f),
+            shape
+        )
+}
